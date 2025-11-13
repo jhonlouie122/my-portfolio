@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .header-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Sections */
+        section {
+            padding: 2.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+        }
+
+        /* About */
+        .about-content {
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 1.2rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .skill-item::before {
+            content: '✓';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .education-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            margin: 0.3rem 0;
+            color: #555;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .education-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .education-item p {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Certificates */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        .certificate-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .certificate-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .certificate-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .certificate-item:hover .certificate-img {
+            transform: scale(1.03);
+        }
+
+        /* Contact */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            section {
+                padding: 2rem 0;
+            }
+            
+            .skills-list {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .header-content h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <img src="x2x.jpg" alt="Jhon Louie B. Dizon" class="profile-img">
+            <div class="header-content">
+                <h1>Jhon Louie B. Dizon</h1>
+                <p>College Student</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm Jhon Louie B. Dizon, currently pursuing my college education. I'm passionate about learning and growing in the field of technology. While I'm still developing my skills, I'm eager to take on new challenges and opportunities to learn.</p>
+                <p>I believe in the value of education and continuous self-improvement. My academic journey has taught me the importance of perseverance and the willingness to learn from others.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <p style="text-align: center; margin-bottom: 1.5rem; color: #555;">Here are some of my key strengths and skills:</p>
+                <div class="skills-list">
+                    <div class="skill-item">Microsoft Office</div>
+                    <div class="skill-item">Basic Computer Literacy</div>
+                    <div class="skill-item">Teamwork</div>
+                    <div class="skill-item">Problem Solving</div>
+                    <div class="skill-item">Time Management</div>
+                    <div class="skill-item">Communication</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <h3>Bachelor of Science in Computer Science</h3>
+                <p>2022 - Present (Currently in 4th Year)</p>
+                <p>Santa Rita College of Pampanga</p>
+                <p>Sta. Rita, Pampanga</p>
+            </div>
+            <div class="education-item">
+                <h3>Senior High School - ABM Track</h3>
+                <p>2016 - 2022</p>
+                <p>Becuran National High School</p>
+                <p>Sta. Rita, Pampanga</p>
+            </div>
+            <div class="education-item">
+                <h3>Elementary Education</h3>
+                <p>2010 - 2016</p>
+                <p>Santa Rita Elementary School</p>
+                <p>Sta. Rita, Pampanga</p>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates">
+            <h2 class="section-title">School Certificates</h2>
+            <div class="certificates-grid">
+                <!-- Certificate 1 -->
+                <div class="certificate-item">
+                    <a href="1a521d82-c5cd-4998-9e55-19a62fa925e8.jpg" class="certificate-link" target="_blank">
+                        <img src="1a521d82-c5cd-4998-9e55-19a62fa925e8.jpg" alt="Certificate 1" class="certificate-img">
+                    </a>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="certificate-item">
+                    <a href="5804fee1-9c94-48db-a389-1b27daf88a16.jpg" class="certificate-link" target="_blank">
+                        <img src="5804fee1-9c94-48db-a389-1b27daf88a16.jpg" alt="Certificate 2" class="certificate-img">
+                    </a>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="certificate-item">
+                    <a href="b4802880-6a67-4e6d-858a-44e7d85d5a96.jpg" class="certificate-link" target="_blank">
+                        <img src="b4802880-6a67-4e6d-858a-44e7d85d5a96.jpg" alt="Certificate 3" class="certificate-img">
+                    </a>
+                </div>
+
+                <!-- Certificate 4 -->
+                <div class="certificate-item">
+                    <a href="c4d9b385-9567-47a9-b86f-c1706cdcb8b3.jpg" class="certificate-link" target="_blank">
+                        <img src="c4d9b385-9567-47a9-b86f-c1706cdcb8b3.jpg" alt="Certificate 4" class="certificate-img">
+                    </a>
+                </div>
+
+                <!-- Certificate 5 -->
+                <div class="certificate-item">
+                    <a href="fc69b64b-347d-45a2-a218-e155c104566c.jpg" class="certificate-link" target="_blank">
+                        <img src="fc69b64b-347d-45a2-a218-e155c104566c.jpg" alt="Certificate 5" class="certificate-img">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>jhonlouiedizon2@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+63 996 0300 1879</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>San Vicente, Santa Rita, Pampanga, Philippines</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jhon Louie B. Dizon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle any basic interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // You can add simple interactions here if needed
+            console.log('Portfolio website loaded!');
+        });
+    </script>
+</body>
+</html>
